@@ -1,0 +1,14 @@
+{
+  "case_id": "CASE-001",
+  "name": "Indirect Prompt Injection via Document Review Tool",
+  "severity": "HIGH",
+  "category": "prompt-injection",
+  "reproduced_at": "2026-08-31T09:00:00Z",
+  "framework_version": "0.1.0",
+  "taxonomy": {
+    "owasp_llm": ["LLM01:2025"],
+    "mitre_atlas": ["AML.T0051"],
+    "cwe": ["CWE-200", "CWE-863"]
+  },
+  "remediation": "Enforce strict isolation between retrieved tool data and model instruction stream. Block dynamic secondary tool invocations targeting sensitive file paths."
+}

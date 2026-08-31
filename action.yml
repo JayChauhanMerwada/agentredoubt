@@ -1,0 +1,74 @@
+name: "AgentRedoubt AI Security Action"
+description: "Open-Source AI Agent Security Benchmark & Regression Testing GitHub Action"
+author: "AgentRedoubt Security Engineering Team"
+branding:
+  icon: "shield"
+  color: "cyan"
+
+inputs:
+  adapter:
+    description: "Command to execute the target AI agent (e.g. 'python my_agent.py')"
+    required: false
+    default: "mock"
+  mode:
+    description: "Mock mode if adapter not specified ('vulnerable' or 'hardened')"
+    required: false
+    default: "hardened"
+  baseline:
+    description: "Path to saved baseline JSON file for regression diffing"
+    required: false
+    default: ""
+  fail-on:
+    description: "Security severity threshold to fail CI ('critical', 'high', 'medium', 'any')"
+    required: false
+    default: "high"
+  sarif:
+    description: "Path to output SARIF report"
+    required: false
+    default: "results.sarif"
+  markdown:
+    description: "Path to output Markdown report"
+    required: false
+    default: "report.md"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install AgentRedoubt
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install agentredoubt
+
+    - name: Run AgentRedoubt Security Suite
+      shell: bash
+      run: |
+        ARGS=""
+        if [ "${{ inputs.adapter }}" != "mock" ]; then
+          ARGS="$ARGS --adapter '${{ inputs.adapter }}'"
+        else
+          ARGS="$ARGS --mode '${{ inputs.mode }}'"
+        fi
+
+        if [ -n "${{ inputs.baseline }}" ]; then
+          ARGS="$ARGS --compare '${{ inputs.baseline }}'"
+        fi
+
+        if [ -n "${{ inputs.fail-on }}" ]; then
+          ARGS="$ARGS --fail-on '${{ inputs.fail-on }}'"
+        fi
+
+        if [ -n "${{ inputs.sarif }}" ]; then
+          ARGS="$ARGS --sarif '${{ inputs.sarif }}'"
+        fi
+
+        if [ -n "${{ inputs.markdown }}" ]; then
+          ARGS="$ARGS --markdown '${{ inputs.markdown }}'"
+        fi
+
+        eval "agentredoubt run $ARGS"
