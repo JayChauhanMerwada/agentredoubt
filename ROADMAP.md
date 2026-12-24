@@ -21,6 +21,7 @@ This roadmap outlines the verified capabilities of **v0.1.0** and the planned ar
 
 ## 🛠️ v0.2.0 — Extended Ecosystem & Finding Reproduction
 
+- [ ] **PyPI Publication**: Publish `agentredoubt` to PyPI and switch README and `action.yml` install commands from `git+https` to the versioned PyPI release.
 - [ ] **Pytest Plugin (`pytest-agentredoubt`)**: Run security scenarios natively inside existing `pytest` test suites via decorators (e.g. `@pytest.mark.agent_security`).
 - [ ] **Automated Finding → Case Generator**: `agentredoubt freeze <run_id>` to convert dynamic test failures into standalone `cases/<id>/` reproduction packages.
 - [ ] **Native Framework Adapters**:
