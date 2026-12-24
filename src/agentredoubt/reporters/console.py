@@ -1,5 +1,7 @@
 """Rich terminal UI reporter for AgentRedoubt."""
 
+from typing import Optional
+
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -85,7 +87,7 @@ class ConsoleReporter:
             for v in diff.new_failures:
                 reg_table.add_row(
                     v.scenario_id,
-                    f"[red]{v.severity.value.upper()}[/red]",
+                    f"[{v.severity.value.upper()}]",
                     v.reason,
                 )
             self.console.print(reg_table)
