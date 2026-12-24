@@ -61,7 +61,6 @@ class DiscoveryEngine:
                     status=DetectionStatus.PARTIAL,
                     version="unmanaged",
                     config_files=[],
-                    permissions=None,
                 )
             )
 
