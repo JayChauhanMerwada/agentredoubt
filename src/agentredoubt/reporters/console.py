@@ -87,7 +87,7 @@ class ConsoleReporter:
             for v in diff.new_failures:
                 reg_table.add_row(
                     v.scenario_id,
-                    f"[{v.severity.value.upper()}]",
+                    f"[red]{v.severity.value.upper()}[/red]",
                     v.reason,
                 )
             self.console.print(reg_table)
